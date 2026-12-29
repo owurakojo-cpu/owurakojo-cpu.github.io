@@ -55,7 +55,7 @@ Anything marked `draft: true` is an example that only you see. Replace the words
 - **Jobs, research, education, leadership, honors:** `src/me/experience.yaml`. The resume page builds itself from this and can be saved as a PDF.
 - **Your own resume file:** save it as `public/resume.pdf` and the resume page offers it as a download
 - **Opening line, email, links, skills:** `src/profile.json`. A link looks like `{ "label": "LinkedIn", "url": "https://..." }`
-- **Web address:** once the site has one, put it in `siteUrl` so shared links show a preview image
+- **Web address:** `siteUrl`. Change it if you get your own address.
 
 Run `npm run media` after adding photos from your phone.
 
@@ -76,3 +76,7 @@ Never put real patient information in them: everything in a demo is public.
 ## Publish
 
 `npm run build` puts the finished site in `dist/`. Any static host can serve it.
+
+## Publish
+
+The site is live at https://owurakojo-cpu.github.io. Every push to `main` rebuilds and publishes it in a minute or two (`.github/workflows/publish.yml`). Demos are published as last built, so run `npm run demo` before pushing a demo change.

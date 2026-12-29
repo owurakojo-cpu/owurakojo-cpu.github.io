@@ -13,7 +13,7 @@
       "url": "https://github.com/owurakojo-cpu"
     }
   ],
-  "siteUrl": "",
+  "siteUrl": "https://owurakojo-cpu.github.io",
   "skills": {
     "Languages": "JavaScript (ES6+), TypeScript, HTML, CSS, Java, C, C++, Assembly",
     "Frontend": "React, Vue 3, Vite, Tailwind CSS, responsive design, component-based UI",
