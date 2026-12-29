@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env
+# Untouched camera originals kept by `npm run media`
+originals/
+
+# Projects taken off the site: kept on this Mac only
+hidden-projects/

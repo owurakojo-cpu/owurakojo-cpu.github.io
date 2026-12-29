@@ -1,0 +1,110 @@
+# Jobs, research, education, leadership and awards. The site sorts them newest first.
+# Write dates like "May 2023", and "Present" for anything still going.
+# The home page shows the first two points of each. The resume page shows them all.
+# type is one of: work, research, education, leadership, award
+# Add "draft: true" to an entry to keep it visible only on your computer.
+
+# Add a start line, such as "start: May 2026", when you have the month.
+- id: akomapa
+  type: work
+  title: Software Developer
+  place: Akomapa
+  end: Present
+  points:
+    - Joined after pitching Nkwapa Health, my final-year project, to Akomapa's leadership.
+    - Help maintain the production version of Nkwapa Health.
+
+- id: great-eastern
+  type: work
+  title: IT Support Technician
+  place: Great Eastern Resorts Management, McGaheysville, VA
+  start: February 2026
+  end: Present
+  points:
+    - Replace and deploy PCs from start to finish, including builds, NVMe drive cloning and reimaging, so workstations can be set up without relying on the network.
+    - Diagnose and fix printers, POS systems and workstations, often remotely with NinjaOne and Splashtop, to get people working again quickly.
+    - Manage user accounts in Microsoft Admin Center and Active Directory.
+    - Track work and inventory in TeamDynamix and SmartSheet.
+    - Write up fixes and procedures in a SharePoint knowledge base the IT staff shares.
+
+- id: student-technician
+  type: work
+  title: Student Technician
+  place: Bridgewater College IT Department, Bridgewater, VA
+  start: May 2023
+  end: December 2025
+  points:
+    - Coordinated software deployments and policy updates with SCCM, testing 500+ devices before installation to reduce problems afterward.
+    - Trained and mentored new student technicians.
+    - Gave first-level application support, turning technical fixes into clear guidance for non-technical people.
+    - Tested application features and tracked down performance issues as part of a Scrum process.
+    - Logged and tracked software issues in Jira.
+
+- id: resident-assistant
+  type: work
+  title: Resident Assistant
+  place: Student Life at Bridgewater College, Bridgewater, VA
+  start: August 2023
+  end: May 2024
+  points:
+    - Mentored and supported residents, mediating conflicts and encouraging open communication to keep the hall a safe place to live.
+    - Planned educational and social programs that built community and supported residents' well-being.
+    - Fostered a positive, inclusive community in the residence hall and across campus.
+
+- id: base-minus-four
+  type: research
+  title: Algorithms and logic design for base −4 arithmetic
+  place: Undergraduate research, Bridgewater College. Advisor Dr. Verne Leininger
+  start: January 2025
+  end: April 2025
+  points:
+    - Designed algorithms that convert numbers to base −4, then add, subtract and multiply them there without going back to decimal.
+    - Estimated the NAND gates needed for a 16-bit base −4 adder, and studied how a negative base represents positive and negative values without a separate sign bit.
+    - Identified uses in low-power and embedded systems, such as wearable and implantable biomedical devices.
+
+- id: power-series
+  type: research
+  title: Power series with equally spaced roots
+  place: Undergraduate research, Bridgewater College. Advisor Dr. Verne Leininger
+  start: May 2024
+  end: July 2024
+  points:
+    - Investigated power series with cubic terms, looking for a non-periodic series whose roots are equally spaced.
+    - Explored and tested candidate series in Mathematica, using differential equations and calculus.
+    - Adjusted the coefficients of existing series to derive and evaluate a new one.
+
+- id: bridgewater
+  type: education
+  title: Bachelor of Science in Computer Science
+  place: Bridgewater College, Bridgewater, VA
+  end: December 2025
+  points:
+    - Summa Cum Laude, GPA 3.997 out of 4.0
+
+- id: african-student-association
+  type: leadership
+  title: Vice President, African Student Association
+  start: August 2024
+  end: December 2025
+  points:
+    - Led the planning and running of Afrofest, a campus-wide cultural fashion show.
+    - Built partnerships with other campuses to expand community programming.
+
+- id: computer-club
+  type: leadership
+  title: Executive Member, Computer Club
+  start: August 2023
+  end: December 2025
+  points:
+    - Built web applications and database projects and presented them to other students.
+
+- id: flory
+  type: award
+  title: Flory Honors Scholarship
+  start: "2023"
+  end: "2025"
+
+- id: deans-list
+  type: award
+  title: Dean's List
+  place: "May and December of 2023, 2024 and 2025"

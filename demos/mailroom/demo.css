@@ -1,0 +1,48 @@
+/* Fits the app's screens under the demo bar and onto a phone. The bar is always the first element. */
+html, body, #app { height: auto; min-height: 100%; }
+#app { display: flex; flex-direction: column; min-height: 100vh; }
+#app > :not(.demo-bar) { flex: 1; min-height: 0; }
+#app .content { min-width: 0; }
+#app button:focus-visible, #app input:focus-visible, #app select:focus-visible { outline: 2px solid #64b4ff; outline-offset: 2px; }
+#app .sidebar { min-height: 560px; }
+#app .sidebar-nav { flex: 1; }
+
+@media (max-width: 760px) {
+  /* Staff: the side menu becomes a row on top, and table rows become cards */
+  #app .dashboard { flex-direction: column; }
+  #app .sidebar { width: 100%; min-height: 0; border: 0; border-bottom: 1px solid #30363d; }
+  #app .sidebar-logo { display: none; }
+  #app .sidebar-nav { display: flex; flex-direction: row; gap: 4px; padding: 8px; }
+  #app .nav-item { flex: 1; justify-content: center; width: auto; min-height: 44px; margin: 0; padding: 8px 4px; gap: 6px; font-size: 14px; }
+  #app .nav-icon { display: none; }
+  #app .topbar { padding: 16px; }
+  #app .tab-content { padding: 16px; }
+  #app .toolbar { flex-direction: column; align-items: stretch; }
+  #app .search-wrap { flex: none; max-width: none; }
+  #app .filter-pills { flex-wrap: wrap; }
+  #app .table-head { display: none; }
+  #app .table-row { grid-template-columns: 1fr auto; gap: 8px 16px; padding: 14px 16px; }
+  #app .cell-action { grid-column: 1 / -1; }
+  #app .action-btn { width: 100%; min-height: 42px; text-align: center; justify-content: center; }
+  #app .cell-carrier, #app .cell-age, #app .cell-status { justify-self: end; }
+  #app .history-table .cell-date + .cell-date { grid-column: 1; }
+  #app .log-layout { grid-template-columns: 1fr; }
+
+  /* Admin */
+  #app .admin-header, #app .header-left, #app .header-right { flex-wrap: wrap; gap: 8px 12px; height: auto; }
+  #app .admin-header { padding: 14px 16px; }
+  #app .header-title { width: 100%; }
+  #app .divider-v { display: none; }
+  #app .tab-bar { padding: 0 8px; }
+  #app .tab-btn { flex: 1; justify-content: center; padding: 12px 4px; font-size: 14px; }
+  #app .tab-icon { display: none; }
+  #app .panel-body { padding: 16px; }
+  #app .section-toolbar { flex-wrap: wrap; }
+  #app .users-grid, #app .register-layout { grid-template-columns: minmax(0, 1fr); }
+  #app .audit-head { display: none; }
+  #app .audit-row { grid-template-columns: 1fr auto; gap: 6px 12px; padding: 12px 14px; }
+  #app .audit-type { justify-self: end; }
+  #app .audit-pkg { display: none; }
+  #app .audit-by { justify-self: end; }
+  #app .modal { width: calc(100vw - 32px); }
+}

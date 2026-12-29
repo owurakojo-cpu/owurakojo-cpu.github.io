@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import type { Media } from '../lib';
+interface Props { item: Media; caption?: string; alt: string; eager?: boolean; sizes?: string }
+const { item, caption, alt, eager = false, sizes = '(max-width: 600px) 90vw, 45vw' } = Astro.props;
+const tall = item.image && item.image.height > item.image.width * 1.15;
+---
+<figure class:list={{ tall }}>
+  <div class="shot">
+    {item.video ? (
+      <video controls playsinline preload={item.image ? 'none' : 'metadata'} src={item.video} poster={item.image?.src} width={item.image?.width} height={item.image?.height} aria-label={caption ?? alt}></video>
+    ) : (
+      <Image src={item.image!} alt={caption ?? alt} widths={[480, 900, 1400, 2000]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
+    )}
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

@@ -1,0 +1,1 @@
+import{O as e,S as t,_ as n,c,k as i,y as a,z as o}from"./index-BtLmwQ-1.js";var s=c({__name:`DetailList`,props:{rows:{type:Array,required:!0}},setup(c){return(s,r)=>(e(),t(`dl`,null,[(e(!0),t(n,null,i(c.rows,([n,c])=>(e(),t(`div`,{key:n},[a(`dt`,null,o(n),1),a(`dd`,null,o(c||`Not given`),1)]))),128))]))}},[[`__scopeId`,`data-v-e1ae6392`]]);export{s as t};

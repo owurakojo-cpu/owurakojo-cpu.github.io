@@ -1,0 +1,63 @@
+---
+import '@fontsource-variable/archivo/standard.css';
+import '../styles/site.css';
+import { existsSync } from 'node:fs';
+import profile from '../profile.json';
+import { mediaIn } from '../lib';
+
+interface Props { title?: string; description?: string; bar?: string; barInk?: string; image?: string }
+const { title, description = profile.headline, bar, barInk, image } = Astro.props;
+const fullTitle = title ? `${title} | ${profile.name}` : profile.name;
+const path = Astro.url.pathname;
+const hasPhotos = import.meta.env.DEV || mediaIn('media/photos').length > 0;
+const resume = existsSync('public/resume.pdf');
+const contact = [
+  ...(profile.email ? [{ label: profile.email, url: `mailto:${profile.email}` }] : []),
+  ...(profile.links as { label: string; url: string }[]),
+  ...(resume ? [{ label: 'Resume (PDF)', url: '/resume.pdf' }] : []),
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {image && Astro.site && <meta property="og:image" content={new URL(image, Astro.site).href} />}
+    {Astro.site && <link rel="canonical" href={new URL(path, Astro.site).href} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top" style={bar && `--bar:${bar};--bar-ink:${barInk}`}>
+      <nav class="wrap" aria-label="Main">
+        <a href="/">{profile.name}</a>
+        <div>
+          <a href="/#story">Story</a>
+          <a href="/#experience">Experience</a>
+          {hasPhotos && <a href="/#photos">Photos</a>}
+          <a href="/work/" aria-current={path.startsWith('/work') ? 'page' : undefined}>Projects</a>
+          <a href="/resume/" aria-current={path.startsWith('/resume') ? 'page' : undefined}>Resume</a>
+          {contact.length > 0 && <a href="#contact">Contact</a>}
+        </div>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer id="contact">
+      <div class="wrap">
+        <div>
+          <h2>{contact.length ? 'Get in touch' : profile.name}</h2>
+          <ul>{contact.map((c) => <li><a href={c.url}>{c.label}</a></li>)}</ul>
+        </div>
+        <p>© {new Date().getFullYear()} {profile.name}</p>
+      </div>
+    </footer>
+    {import.meta.env.DEV && contact.length === 0 && (
+      <p class="private">Only you see this: add your email and links in src/profile.json, and put your resume at public/resume.pdf. Until then there's no way to contact you from this site.</p>
+    )}
+  </body>
+</html>

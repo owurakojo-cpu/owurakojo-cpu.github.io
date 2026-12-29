@@ -1,0 +1,15 @@
+<aside class="demo-bar" aria-label="Demo controls">
+  <a href="{{back}}">Back to portfolio</a>
+  <p>{{note}}</p>
+  <div><a class="demo-tab" href="{{movies}}"{{movies-on}}>KAY's Movies</a><a class="demo-tab" href="{{console}}"{{console-on}}>Kay Console</a><button id="demo-reset">Start over</button></div>
+</aside>
+<style>
+.demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 10px 16px; background: #1d1029; color: #fff; font: 500 15px/1.4 Archivo, system-ui, sans-serif; position: relative; z-index: 30; }
+.demo-bar p { margin: 0; }
+.demo-bar a { color: #fff; text-decoration: underline; }
+.demo-bar div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.demo-bar .demo-tab, .demo-bar button { font: inherit; padding: 6px 12px; border: 1px solid #fff; border-radius: 6px; background: none; color: #fff; text-decoration: none; cursor: pointer; }
+.demo-bar button { border-color: transparent; text-decoration: underline; }
+.demo-bar .demo-tab:hover, .demo-bar .demo-tab[aria-current] { background: #ffc531; border-color: #ffc531; color: #1d1029; }
+body:has(#login:not([hidden]), #lock:not([hidden])) .login { min-height: calc(100vh - 60px); }
+</style>

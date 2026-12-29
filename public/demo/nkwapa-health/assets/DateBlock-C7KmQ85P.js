@@ -1,0 +1,1 @@
+import{I as e,O as t,S as s,c,y as i,z as a}from"./index-BtLmwQ-1.js";import{c as o,n}from"./format-CgV4R-YW.js";var r={class:`date`},l=c({__name:`DateBlock`,props:{date:{type:String,required:!0}},setup(c){return(l,u)=>(t(),s(`span`,r,[i(`span`,null,a(e(o)(c.date)),1),i(`strong`,null,a(e(n)(c.date)),1)]))}},[[`__scopeId`,`data-v-278908f5`]]);export{l as t};

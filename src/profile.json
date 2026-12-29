@@ -1,0 +1,26 @@
+{
+  "name": "Mighty Doffoe",
+  "headline": "Computer science graduate, IT support technician, and software developer with Akomapa, the nonprofit I joined after pitching my final-year project, Nkwapa Health.",
+  "location": "",
+  "email": "doffoemighty@gmail.com",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/mighty-doffoe"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/owurakojo-cpu"
+    }
+  ],
+  "siteUrl": "",
+  "skills": {
+    "Languages": "JavaScript (ES6+), TypeScript, HTML, CSS, Java, C, C++, Assembly",
+    "Frontend": "React, Vue 3, Vite, Tailwind CSS, responsive design, component-based UI",
+    "Backend": "Node.js, Express.js, REST API design, JWT authentication",
+    "Databases": "SQL, PostgreSQL, MongoDB, Mongoose, Firebase Firestore",
+    "Tools": "Git, GitHub, npm, Postman, Swagger/OpenAPI, Jira, TeamDynamix, SmartSheet, SCCM, Azure (familiar), NinjaOne, Splashtop, Active Directory, OpenAI Codex, Claude, Canva, Microsoft Office, Google Workspace",
+    "Practices": "Agile/Scrum, code review, debugging, troubleshooting, technical documentation, end-user and on-call support",
+    "Spoken": "Fluent in Twi and Fante"
+  }
+}

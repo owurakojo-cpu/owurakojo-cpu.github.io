@@ -1,0 +1,45 @@
+---
+import { existsSync } from 'node:fs';
+import Base from '../layouts/Base.astro';
+import Experience from '../components/Experience.astro';
+import profile from '../profile.json';
+import { allProjects, when } from '../lib';
+
+const pdf = existsSync('public/resume.pdf');
+const projects = (await allProjects()).filter((p) => p.data.resume && !p.data.draft);
+const links = profile.links as { label: string; url: string }[];
+---
+<Base title="Resume" description={`Resume of ${profile.name}`}>
+  <div class="wrap">
+    <article class="resume">
+      <div class="head">
+        <h1>{profile.name}</h1>
+        <div class="buttons">
+          {pdf ? <a class="button" href="/resume.pdf" download>Download PDF</a> : <button class="button" id="print" type="button">Print or save as PDF</button>}
+        </div>
+      </div>
+      <p class="contact">
+        {profile.location && <span>{profile.location} </span>}
+        {profile.email && <a href={`mailto:${profile.email}`}>{profile.email}</a>}
+        {links.map((l) => <> <a href={l.url}>{l.label}</a></>)}
+      </p>
+      <Experience>
+        <h3>Projects</h3>
+        <ol>
+          {projects.map((p) => (
+            <li class="entry">
+              <h4><a href={`/work/${p.id}/`}>{p.data.title}</a></h4>
+              <time>{p.data.status === 'now' && 'Since '}{when(p.data.date)}</time>
+              <div class="place">{p.data.summary}</div>
+            </li>
+          ))}
+        </ol>
+        <h3>Skills</h3>
+        <ol><li class="skills">{Object.entries(profile.skills).map(([group, list]) => <p><strong>{group}:</strong> {list}</p>)}</li></ol>
+      </Experience>
+    </article>
+  </div>
+</Base>
+<script>
+  document.getElementById('print')?.addEventListener('click', () => print());
+</script>

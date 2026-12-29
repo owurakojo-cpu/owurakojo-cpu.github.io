@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kay Remote demo</title>
+  <link rel="icon" href="kay-remote.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: Archivo; src: url("../fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #0f1117; color: #e8eaf0; font: 16px/1.5 Archivo, system-ui, sans-serif; }
+    :focus-visible { outline: 3px solid #8fcbff; outline-offset: 2px; }
+    button, input, textarea { font: inherit; color: inherit; }
+    .top { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 20px; background: #171a23; border-bottom: 1px solid #2a2f3d; }
+    .top img { width: 32px; height: 32px; }
+    .top b { font-size: 22px; font-weight: 750; letter-spacing: -.01em; }
+    .top button { margin-left: auto; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 0 20px; background: #171a23; border-bottom: 1px solid #2a2f3d; }
+    .bar h1 { margin: 0; padding: 8px 0; font-size: 18px; }
+    .bar nav { display: flex; margin-left: auto; }
+    .bar nav button { min-height: 48px; padding: 0 16px; border: 0; border-bottom: 3px solid transparent; background: none; color: #a3a9ba; font-weight: 600; cursor: pointer; }
+    .bar nav button:hover { background: #1f2330; color: #e8eaf0; }
+    .bar nav button[aria-pressed="true"] { background: #1f2330; border-color: #f5a524; color: #f5a524; }
+    #leave { min-height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: #2b3142; font-weight: 600; cursor: pointer; }
+    #leave:hover { background: #3a4157; }
+    #state { color: #3ccf91; }
+    @media (max-width: 560px) { .bar { padding: 0; } .bar h1 { padding-left: 20px; } .bar nav { width: 100%; margin: 0; } .bar nav button { flex: 1; } }
+    main { flex: 1; display: grid; min-height: 460px; }
+    main > * { min-width: 0; }
+    .desk { position: relative; overflow: hidden; background: radial-gradient(circle at 82% 8%, #2a70b4 0 34%, transparent 34.2%) #174a7c; }
+    .desk.pi { background: radial-gradient(circle at 82% 8%, #a83560 0 34%, transparent 34.2%) #6d1f3c; }
+    .win { position: absolute; width: min(440px, 88%); border-radius: 8px; overflow: hidden; background: #f6f6f8; color: #1b1b22; box-shadow: 0 14px 34px rgb(0 0 0 / .4); }
+    .win header { display: flex; justify-content: space-between; align-items: center; padding: 6px 6px 6px 14px; background: #dfe2e9; font-weight: 600; cursor: move; touch-action: none; }
+    .win header button { width: 32px; height: 32px; border: 0; border-radius: 6px; background: none; cursor: pointer; }
+    .win header button:hover { background: #c5cad6; }
+    .win textarea { display: block; width: 100%; height: 170px; padding: 12px 14px; border: 0; background: none; resize: none; }
+    .win ul { margin: 0; padding: 10px 14px 14px; list-style: none; }
+    .win li { padding: 5px 0; border-top: 1px solid #dddfe6; overflow-wrap: anywhere; }
+    .win li:first-child { border: 0; }
+    .task { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: rgb(10 14 24 / .82); z-index: 99; }
+    .task button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 6px; background: #ffffff1f; cursor: pointer; }
+    .task button:hover { background: #ffffff38; }
+    .task time { margin-left: auto; }
+    .term { display: flex; flex-direction: column; padding: 18px; background: #0a0c11; font: 16px/1.55 ui-monospace, Menlo, Consolas, monospace; }
+    .term pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .term form { display: flex; gap: 8px; }
+    .term input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: none; }
+    .term label { color: #3ccf91; white-space: nowrap; }
+    .files { padding: 22px clamp(16px, 4vw, 44px); }
+    .files h2 { margin: 0 0 10px; font-size: 20px; overflow-wrap: anywhere; }
+    .files button { display: flex; justify-content: space-between; gap: 16px; width: 100%; max-width: 820px; padding: 12px 6px; border: 0; border-top: 1px solid #2a2f3d; background: none; text-align: left; overflow-wrap: anywhere; }
+    .files button:not(:disabled) { color: #8fcbff; cursor: pointer; }
+    .files button:disabled { color: #e8eaf0; }
+    .off { place-self: center; max-width: 440px; padding: 24px; text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="top"><img src="kay-remote.svg" alt=""><b>Kay Remote</b><button id="leave">Disconnect</button></header>
+  <div class="bar">
+    <h1 id="name"></h1><span id="state" role="status">Connected</span>
+    <nav aria-label="View"><button data-view="desktop">Screen</button><button data-view="terminal">Terminal</button><button data-view="files">Files</button></nav>
+  </div>
+  <main id="view"></main>
+  <div id="toast" hidden></div>
+  <script src="../server.js"></script>
+  <script>
+    'use strict';
+    const $ = (s, r = document) => r.querySelector(s);
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const api = async (p) => { const r = await fetch(p); const d = await r.json(); if (!r.ok) throw new Error(d.error); return d; };
+    const ask = new URLSearchParams(location.search);
+    const pi = ask.get('node') === 'pi';
+    const view = $('#view');
+    let current = ['desktop', 'terminal', 'files'].includes(ask.get('view')) ? ask.get('view') : 'desktop';
+    let clock;
+    $('#name').textContent = pi ? 'Demo Pi' : 'Demo PC';
+
+    async function show(name) {
+      current = name;
+      clearInterval(clock);
+      for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === name));
+      const s = await api('/api/status');
+      const off = !pi && !s.online;
+      $('#state').textContent = off ? 'Offline' : 'Connected';
+      $('#state').style.color = off ? '#ff8b8b' : '';
+      if (off) { view.innerHTML = '<div class="off"><h2>The PC is off</h2><p>Go back to Kay Console, open Power and wake it up. Then try again.</p></div>'; return; }
+      if (name === 'desktop') await desktop(); else if (name === 'terminal') terminal(); else await files('');
+    }
+
+    async function desktop() {
+      const list = pi ? [{ name: 'Kay Console' }, { name: "KAY's Movies" }, { name: 'Kay Remote' }] : (await api('/api/agent/files?path=Movies')).items;
+      view.innerHTML = `<div class="desk${pi ? ' pi' : ''}">
+        <section class="win" id="w-notes" style="left:5%;top:34px" aria-label="Notes"><header>Notes<button aria-label="Close Notes">✕</button></header><textarea aria-label="Note" spellcheck="false">This is a pretend computer.\n\nType here, or drag the windows around.</textarea></section>
+        <section class="win" id="w-files" style="left:min(44%, calc(100% - 340px));top:190px" aria-label="Folder"><header>${pi ? 'Running on this Pi' : 'Movies'}<button aria-label="Close folder">✕</button></header><ul>${list.map((f) => `<li>${esc(f.name)}</li>`).join('')}</ul></section>
+        <div class="task"><button data-open="w-notes">Notes</button><button data-open="w-files">${pi ? 'Services' : 'Movies'}</button><time></time></div></div>`;
+      const tell = () => { $('time', view).textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
+      tell(); clock = setInterval(tell, 10000);
+      let top = 1;
+      for (const w of view.querySelectorAll('.win')) {
+        const head = $('header', w);
+        w.addEventListener('pointerdown', () => { w.style.zIndex = ++top; });
+        $('button', head).addEventListener('click', () => { w.hidden = true; });
+        head.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('button')) return;
+          const box = w.getBoundingClientRect(), desk = w.parentElement.getBoundingClientRect(), dx = e.clientX - box.left, dy = e.clientY - box.top;
+          head.setPointerCapture(e.pointerId);
+          head.onpointermove = (m) => {
+            w.style.left = `${Math.max(60 - box.width, Math.min(desk.width - 60, m.clientX - desk.left - dx))}px`;
+            w.style.top = `${Math.max(0, Math.min(desk.height - 90, m.clientY - desk.top - dy))}px`;
+          };
+          head.onpointerup = head.onpointercancel = () => { head.onpointermove = null; };
+        });
+      }
+      for (const b of view.querySelectorAll('[data-open]')) b.addEventListener('click', () => { const w = $(`#${b.dataset.open}`); w.hidden = false; w.style.zIndex = ++top; });
+    }
+
+    function terminal() {
+      const prompt = pi ? 'demo@pi:~$' : 'PS C:\\>';
+      view.innerHTML = `<div class="term"><pre>Pretend terminal. Type help to see what it knows.\n</pre><form><label for="cmd">${esc(prompt)}</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"></form></div>`;
+      const out = $('pre', view), input = $('#cmd');
+      const COMMANDS = {
+        help: () => 'help     this list\nstatus   how this computer is doing\nmovies   what is in the Movies folder\ndate     the time\nclear    empty the screen',
+        date: () => new Date().toLocaleString(),
+        status: async () => { const s = await api('/api/status'); const c = pi ? s.pi : s.server; return `Processor  ${c.cpu.load}%\nMemory     ${(c.memory.used / 1e9).toFixed(1)} of ${(c.memory.total / 1e9).toFixed(1)} GB\nRunning    ${Math.floor(c.uptime / 86400)} days`; },
+        movies: async () => (await api('/api/agent/files?path=Movies')).items.map((f) => f.name).join('\n'),
+      };
+      $('form', view).addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const typed = input.value.trim(), cmd = typed.toLowerCase();
+        input.value = '';
+        if (cmd === 'clear') { out.textContent = ''; return; }
+        let answer = '';
+        if (cmd) { try { answer = Object.hasOwn(COMMANDS, cmd) ? await COMMANDS[cmd]() : `This demo doesn't know "${typed}". Type help.`; } catch (err) { answer = err.message; } }
+        out.textContent += `${prompt} ${typed}\n${answer ? `${answer}\n` : ''}`;
+        input.scrollIntoView({ block: 'nearest' });
+      });
+      $('.term', view).addEventListener('click', () => { if (!getSelection().toString()) input.focus(); });
+      input.focus();
+    }
+
+    async function files(path) {
+      const items = pi ? ['kay-home-server', 'Desktop', 'Downloads'].map((name) => ({ name, type: 'pi' })) : (await api(`/api/agent/files?path=${encodeURIComponent(path)}`)).items;
+      view.innerHTML = `<div class="files"><h2>${esc(pi ? 'Home folder' : path || 'Media')}</h2>${path ? '<button data-up>Back</button>' : ''}${items.map((f, i) => `<button data-i="${i}" ${f.type === 'folder' ? '' : 'disabled'}><span>${esc(f.name)}</span><span>${f.type === 'file' ? `${f.size > 1e9 ? (f.size / 1e9).toFixed(1) + ' GB' : Math.max(1, Math.round(f.size / 1e3)) + ' KB'}` : ''}</span></button>`).join('')}</div>`;
+      view.onclick = (e) => {
+        const b = e.target.closest('.files button');
+        if (b) files(b.dataset.up === undefined ? items[b.dataset.i].path : path.split('/').slice(0, -1).join('/'));
+      };
+    }
+
+    for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => show(b.dataset.view));
+    $('#leave').addEventListener('click', () => { location.href = '../console/index.html#remote'; });
+    show(current);
+  </script>
+</body>
+</html>

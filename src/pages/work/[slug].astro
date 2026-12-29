@@ -1,0 +1,57 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Figure from '../../components/Figure.astro';
+import { allProjects, projectMedia, when, youtubeId } from '../../lib';
+
+export async function getStaticPaths() {
+  const list = await allProjects();
+  return list.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, onward: list.length > 1 ? list[(i + 1) % list.length] : null },
+  }));
+}
+const { project, onward } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const [cover, ...gallery] = projectMedia(project.id);
+const dateLabel = { done: 'Finished', now: 'In progress since', next: 'Planned' }[d.status];
+---
+<Base title={d.title} description={d.summary} bar={d.color} barInk={d.ink} image={cover?.image?.src}>
+  {d.draft && <p class="private">Only you see this page. Delete the draft line in its index.md to publish it.</p>}
+  <article>
+    <header class="lead" style={`--c:${d.color};--i:${d.ink};${cover ? '' : 'padding-bottom:0'}`}>
+      <div class="wrap title">
+        <h1>{d.title}</h1>
+        <p>{d.summary}</p>
+        {d.links.length > 0 && <div class="links">{d.links.map((l) => <a class:list={['button']} href={l.url}>{l.label}</a>)}</div>}
+      </div>
+    </header>
+    {cover && <div class="wrap cover"><Figure item={cover} caption={d.captions[cover.name]} alt={d.title} eager sizes="90vw" /></div>}
+    <div class="wrap section story">
+      <div class="prose"><Content /></div>
+      <aside class="side">
+        <dl>
+          <div><dt>{dateLabel}</dt><dd>{d.status === 'next' ? 'Not started yet' : when(d.date)}</dd></div>
+          {d.context && <div><dt>Made for</dt><dd>{d.context}</dd></div>}
+          {d.role && <div><dt>My role</dt><dd>{d.role}</dd></div>}
+          {d.team.length > 0 && <div><dt>Made with</dt><dd>{d.team.map((name) => <span style="display:block">{name}</span>)}</dd></div>}
+          {d.stack.length > 0 && <div><dt>Built with</dt><dd>{d.stack.join(', ')}</dd></div>}
+        </dl>
+      </aside>
+    </div>
+    {d.mediaNote && <p class="wrap note">{d.mediaNote}</p>}
+    {(gallery.length > 0 || d.youtube.length > 0) && (
+      <div class="wrap gallery">
+        {d.youtube.map((v) => (
+          <figure>
+            <div class="shot"><iframe src={`https://www.youtube-nocookie.com/embed/${youtubeId(v.url)}`} title={v.title} loading="lazy" allow="fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+            <figcaption>{v.title}</figcaption>
+          </figure>
+        ))}
+        {gallery.map((m) => <Figure item={m} caption={d.captions[m.name]} alt={d.title} />)}
+      </div>
+    )}
+  </article>
+  {onward && <a class="onward" href={`/work/${onward.id}/`} style={`--c:${onward.data.color};--i:${onward.data.ink}`}><span class="wrap" style="display:block">Next project<strong>{onward.data.title}</strong></span></a>}
+</Base>

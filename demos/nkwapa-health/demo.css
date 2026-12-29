@@ -1,0 +1,3 @@
+/* The height of the demo bar, so the app still fits the window. */
+:root { --space-above: 54px; }
+@media (max-width: 760px) { :root { --space-above: 170px; } }

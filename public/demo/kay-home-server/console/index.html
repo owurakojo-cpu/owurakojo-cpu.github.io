@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1117">
+  <title>Kay Console</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="demo-bar" aria-label="Demo controls">
+  <a href="../../../work/kay-console/">Back to portfolio</a>
+  <p>A pretend PC and Raspberry Pi. Switch things off, move files, try anything.</p>
+  <div><a class="demo-tab" href="../index.html">KAY's Movies</a><a class="demo-tab" href="./index.html" aria-current="page">Kay Console</a><button id="demo-reset">Start over</button></div>
+</aside>
+<style>
+.demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 10px 16px; background: #1d1029; color: #fff; font: 500 15px/1.4 Archivo, system-ui, sans-serif; position: relative; z-index: 30; }
+.demo-bar p { margin: 0; }
+.demo-bar a { color: #fff; text-decoration: underline; }
+.demo-bar div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.demo-bar .demo-tab, .demo-bar button { font: inherit; padding: 6px 12px; border: 1px solid #fff; border-radius: 6px; background: none; color: #fff; text-decoration: none; cursor: pointer; }
+.demo-bar button { border-color: transparent; text-decoration: underline; }
+.demo-bar .demo-tab:hover, .demo-bar .demo-tab[aria-current] { background: #ffc531; border-color: #ffc531; color: #1d1029; }
+body:has(#login:not([hidden]), #lock:not([hidden])) .login { min-height: calc(100vh - 60px); }
+</style>
+
+  <!-- Login -->
+  <section id="login" class="login" hidden>
+    <form id="login-form" class="card login-card">
+      <img src="icon.svg" alt="" width="56" height="56">
+      <h1>Kay Console</h1>
+      <p id="login-hint" class="muted">Enter your console password.</p>
+      <input id="login-password" type="password" autocomplete="current-password" placeholder="Password" required>
+      <button class="btn primary" type="submit">Log in</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- App -->
+  <div id="app" class="shell" hidden>
+    <header class="topbar">
+      <div class="brand"><img src="icon.svg" alt="" width="28" height="28"><span>Kay Console</span></div>
+      <div id="conn" class="pill">Checking…</div>
+      <button id="logout" class="btn ghost small">Log out</button>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="dashboard" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 13h6V4H4zm0 7h6v-5H4zm8 0h8v-9h-8zm0-16v5h8V4z"/></svg>Dashboard</button>
+      <button role="tab" data-tab="files"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 5h7l2 2h9v13H3z"/></svg>Files</button>
+      <button role="tab" data-tab="library"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 4h16v16H4zm6 4.500v7l6-3.500z"/></svg>Library</button>
+      <button role="tab" data-tab="remote"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 4h18v12h-7v2h3v2H7v-2h3v-2H3zm2 2v8h14V6z"/></svg>Remote</button>
+      <button role="tab" data-tab="power"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M11 3h2v9h-2zM6.300 6.300l1.400 1.400a6 6 0 1 0 8.600 0l1.400-1.400a8 8 0 1 1-11.400 0z"/></svg>Power</button>
+      <button role="tab" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 6h9v2H4zm13 0h3v2h-3zm-3-2h2v6h-2zM4 16h3v2H4zm7 0h9v2h-9zm-3-2h2v6H8z"/></svg>Settings</button>
+    </nav>
+
+    <main>
+      <!-- Dashboard -->
+      <section id="tab-dashboard" class="tab">
+        <div id="dash-alert" class="alert" hidden></div>
+        <div class="lead">
+          <h1 id="dash-title">Checking the server</h1>
+          <dl>
+            <div><dt>In the library</dt><dd id="s-movies">–</dd></div>
+            <div><dt>PC running for</dt><dd id="s-uptime">–</dd></div>
+          </dl>
+        </div>
+        <div class="machines">
+          <section class="card">
+            <header><h2>Windows PC</h2><span id="srv-name" class="muted"></span></header>
+          <div class="meter" id="g-cpu"><div class="meter-top"><span>Processor</span><strong>–</strong></div><div class="bar"><i></i></div><div class="muted" id="s-cpu">–</div></div>
+          <div class="meter" id="g-mem"><div class="meter-top"><span>Memory</span><strong>–</strong></div><div class="bar"><i></i></div><div class="muted" id="s-mem">–</div></div>
+          <div class="meter" id="g-disk"><div class="meter-top"><span>Storage</span><strong>–</strong></div><div class="bar"><i></i></div><div class="muted" id="s-disk">–</div></div>
+            <p class="muted" id="s-os">–</p>
+          </section>
+          <section class="card">
+            <header><h2>Raspberry Pi</h2><span id="pi-name" class="muted"></span></header>
+            <dl class="rows">
+              <div><dt>Processor</dt><dd id="p-cpu">–</dd></div>
+              <div><dt>Temperature</dt><dd id="p-temp">–</dd></div>
+              <div><dt>Memory</dt><dd id="p-mem">–</dd></div>
+              <div><dt>Running for</dt><dd id="p-uptime">–</dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
+
+      <!-- Files -->
+      <section id="tab-files" class="tab" hidden>
+        <h1>Files</h1>
+        <div class="toolbar">
+          <nav id="crumbs" class="crumbs" aria-label="Folder path"></nav>
+          <div class="toolbar-actions">
+            <button id="btn-mkdir" class="btn small">New folder</button>
+            <label class="btn primary small">Upload<input id="file-input" type="file" multiple hidden></label>
+          </div>
+        </div>
+        <div id="dropzone" class="dropzone">
+          <div id="uploads" class="uploads"></div>
+          <table class="files">
+            <thead><tr><th>Name</th><th class="hide-sm">Size</th><th class="hide-sm">Modified</th><th></th></tr></thead>
+            <tbody id="file-rows"></tbody>
+          </table>
+          <p id="files-empty" class="empty" hidden>This folder is empty. Drag movies here or press Upload.</p>
+          <div class="drop-hint">Drop files to upload</div>
+        </div>
+      </section>
+
+      <!-- Library: converter, movie info, subtitles -->
+      <section id="tab-library" class="tab" hidden>
+        <h1>Library</h1>
+        <div class="card block">
+          <div class="block-head"><h3>Video converter</h3><span id="conv-state" class="pill">Checking…</span></div>
+          <p id="conv-desc" class="muted"></p>
+          <div id="conv-current" class="conv-current" hidden></div>
+          <div class="block-actions">
+            <button id="conv-scan" class="btn small">Check for new files now</button>
+            <button id="conv-pause" class="btn small">Pause</button>
+            <label class="check"><input type="checkbox" id="conv-auto"> Convert new files automatically</label>
+          </div>
+          <div id="conv-queue-wrap" hidden><h4>Waiting <span id="conv-qn" class="muted"></span></h4><ul id="conv-queue" class="list"></ul></div>
+          <div id="conv-recent-wrap" hidden><h4>Recently finished</h4><ul id="conv-recent" class="list"></ul></div>
+        </div>
+
+        <div class="card block">
+          <div class="block-head"><h3>Titles, synopses &amp; subtitles</h3><span id="info-state" class="pill">…</span></div>
+          <p id="info-desc" class="muted"></p>
+          <div class="toolbar">
+            <input id="lib-filter" type="search" placeholder="Filter titles" autocomplete="off">
+            <button id="info-refresh-all" class="btn small">Look everything up again</button>
+          </div>
+          <table class="files lib">
+            <thead><tr><th>Title</th><th class="hide-sm">Online info</th><th></th></tr></thead>
+            <tbody id="lib-rows"></tbody>
+          </table>
+          <p id="lib-empty" class="empty" hidden>No movies or series found yet.</p>
+        </div>
+      </section>
+
+      <!-- Remote control (Kay Remote / MeshCentral) -->
+      <section id="tab-remote" class="tab" hidden>
+        <h1>Remote control</h1>
+        <div class="card block">
+          <div class="block-head"><h3>Your computers</h3><span id="remote-state" class="pill">Checking…</span></div>
+          <p id="remote-desc" class="muted">Control the Windows PC or the Pi from here, as if you were sitting in front of it. Opens in a new tab.</p>
+          <div id="remote-devices" class="devices"></div>
+          <div class="block-actions">
+            <button id="remote-refresh" class="btn small">Refresh</button>
+            <a id="remote-open" class="btn small" href="api/remote/go" target="_blank" rel="noopener">Open Kay Remote</a>
+            <button id="remote-signin" class="btn ghost small">Show sign-in details</button>
+          </div>
+        </div>
+        <div class="card block" id="remote-add">
+          <h3>Add the Windows PC</h3>
+          <p class="muted">Do this once, <b>on the Windows PC itself</b>:</p>
+          <ol class="plain">
+            <li>On the PC, open Kay Console in a browser (this page) and come to <b>Remote</b>.</li>
+            <li>Click <b>Download Kay Remote for Windows</b> and open the file. If Windows warns "unknown publisher", click <b>More info → Run anyway</b>.</li>
+            <li>Click <b>Install</b>. After a few seconds the PC appears above with a green <b>Online</b>.</li>
+          </ol>
+          <div class="block-actions"><a class="btn primary small" href="api/remote/agent/windows">Download Kay Remote for Windows</a></div>
+          <p class="muted small">The Raspberry Pi is added automatically by its installer.</p>
+        </div>
+      </section>
+
+      <!-- Power -->
+      <section id="tab-power" class="tab" hidden>
+        <h1>Power</h1>
+        <div class="grid power">
+          <div class="card power-card">
+            <h3>Wake up PC</h3>
+            <p class="muted">Switches the Windows PC on over the network (Wake-on-LAN).</p>
+            <button class="btn primary" data-power="wake">Wake up</button>
+          </div>
+          <div class="card power-card">
+            <h3>Restart PC</h3>
+            <p class="muted">Restarts Windows. Movies stop playing for about 2 minutes.</p>
+            <button class="btn" data-power="restart">Restart</button>
+          </div>
+          <div class="card power-card">
+            <h3>Shut down PC</h3>
+            <p class="muted">Turns the PC off. Use "Wake up" to turn it back on.</p>
+            <button class="btn danger" data-power="shutdown">Shut down</button>
+          </div>
+        </div>
+        <p id="power-msg" class="note" role="status"></p>
+      </section>
+
+      <!-- Settings -->
+      <section id="tab-settings" class="tab" hidden>
+        <h1>Settings</h1>
+        <form id="settings-form" class="card form">
+          <h3>Windows server connection</h3>
+          <label>Server address <input name="agentUrl" placeholder="http://192.168.1.50:7700" required></label>
+          <label>Server token <input name="agentToken" type="password" placeholder="Leave empty to keep the current token" autocomplete="off"></label>
+          <h3>Wake-on-LAN</h3>
+          <label>PC MAC address <input name="wolMac" placeholder="AA:BB:CC:DD:EE:FF"></label>
+          <label>Broadcast address <input name="wolBroadcast" placeholder="255.255.255.255"></label>
+          <h3>Passwords</h3>
+          <label>New console password <input name="newPassword" type="password" autocomplete="new-password" placeholder="Leave empty to keep"></label>
+          <label>Kay's Movies PIN <input name="moviesPin" inputmode="numeric" placeholder="4–8 digits. Leave empty to keep" autocomplete="off"></label>
+          <label class="check"><input type="checkbox" name="removePin"> Remove the movies PIN (anyone on your network can watch)</label>
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Save settings</button>
+            <span id="settings-msg" class="note" role="status"></span>
+          </div>
+        </form>
+
+        <form id="online-form" class="card form">
+          <h3>Movie information (TMDB)</h3>
+          <p class="muted small">Synopses, posters and episode names. Free key from <b>themoviedb.org → Settings → API</b>. Saved on the Windows PC.</p>
+          <label>TMDB API key or Read Access Token <input name="tmdbKey" type="password" autocomplete="off"></label>
+          <label>Language for synopses <input name="metaLanguage" placeholder="en-US"></label>
+          <h3>Subtitles (OpenSubtitles.com)</h3>
+          <p class="muted small">Free API key from <b>opensubtitles.com → API consumers</b>. Logging in gives more downloads per day.</p>
+          <label>API key <input name="osApiKey" type="password" autocomplete="off"></label>
+          <label>OpenSubtitles username (optional) <input name="osUsername" autocomplete="off"></label>
+          <label>OpenSubtitles password (optional) <input name="osPassword" type="password" autocomplete="new-password"></label>
+          <label>Subtitle languages <input name="subtitleLanguages" placeholder="en, fr"></label>
+          <h3>Converter</h3>
+          <label class="check"><input type="checkbox" name="convertAuto"> Convert new files to MP4 automatically</label>
+          <label class="check"><input type="checkbox" name="keepOriginals"> Keep originals in the "Converted originals" folder (untick to delete them after converting)</label>
+          <label>Use for converting
+            <select name="encoder"><option value="auto">Graphics chip if available (faster)</option><option value="cpu">Processor only (slower, most compatible)</option></select></label>
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Save on the PC</button>
+            <span id="online-msg" class="note" role="status"></span>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="dialog">
+    <form method="dialog" class="dialog-body">
+      <h3 id="dialog-title"></h3>
+      <p id="dialog-text" class="muted"></p>
+      <input id="dialog-input" hidden>
+      <menu>
+        <button value="cancel" class="btn ghost">Cancel</button>
+        <button value="ok" id="dialog-ok" class="btn primary">OK</button>
+      </menu>
+    </form>
+  </dialog>
+  <dialog id="panel" class="panel">
+    <div class="panel-body">
+      <header><h3 id="panel-title"></h3><button class="btn ghost small" id="panel-close" aria-label="Close">✕</button></header>
+      <div id="panel-content"></div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../server.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
