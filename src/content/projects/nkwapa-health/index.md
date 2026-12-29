@@ -4,7 +4,18 @@ summary: One place for patients, doctors and preceptors to keep profiles, find e
 status: now
 date: 2025-09-01
 context: My final-year project, pitched to Akomapa
-stack: [Vue, Pinia, Express, MongoDB, Mongoose]
+tools:
+  javascript: "Used on both sides: the pages people see, and the server that decides what they may see."
+  html: "The structure of every page, from sign-up to the patient record."
+  css: "The design, built around the original Nkwapa logo and green."
+  vue: "Builds the pages. Patients, doctors and preceptors share the same pieces but each see their own version."
+  pinia: "Keeps track of who is signed in, their conversations and their visits."
+  vite: "Runs the app while I work on it, and packs it up for release."
+  node: "Runs the server."
+  express: "Receives each request, such as sending a message or adding a reading, after checking who is asking."
+  mongodb: "Stores the profiles, messages, visits and readings."
+  mongoose: "Sets each role's rules: a patient must have an emergency contact, and a doctor must belong to a cohort."
+  jwt: "Keeps people signed in safely, without sending their password again."
 featured: true
 home: true
 resume: true

@@ -4,7 +4,14 @@ summary: Control the home server's computers from a browser. One click opens a c
 status: now
 date: 2026-12-28
 context: Personal project
-stack: [Node.js, MeshCentral, Raspberry Pi, Tailscale, Bash]
+tools:
+  javascript: "Sets up the remote control server and makes the one-time sign-in link behind each button."
+  bash: "Installs everything on the Raspberry Pi, and can give it a small desktop on a virtual screen."
+  css: "Restyles MeshCentral's screens to match the rest of Kay."
+  node: "Runs the setup program and MeshCentral itself."
+  meshcentral: "Does the screen sharing, terminal and file access. I set it up, connected it to Kay Console and gave it a new look."
+  raspberry-pi: "Hosts the whole thing at home, so no outside company sits in the middle."
+  tailscale: "The only way in from outside the house. Nothing is opened to the internet."
 featured: true
 resume: true
 color: "#12304d"

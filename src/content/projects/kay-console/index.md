@@ -4,7 +4,15 @@ summary: One control panel for a home server. Check on the computers, manage fil
 status: now
 date: 2026-12-28
 context: Personal project
-stack: [Node.js, Express, JavaScript, Wake-on-LAN, FFmpeg]
+tools:
+  javascript: "Keeps the dashboard current and handles the uploads, file moves and power buttons."
+  html: "One page that holds every part of the console."
+  css: "The charcoal and amber design, and the layout that lets it all work from a phone."
+  node: "Runs the console on the Raspberry Pi, so it still works when the PC is off."
+  express: "Checks the password, then passes each request to the PC with a secret key the browser never sees."
+  raspberry-pi: "Hosts the console. It watches over the PC from the outside."
+  wake-on-lan: "The Raspberry Pi sends this signal when you press the button to turn the PC on."
+  ffmpeg: "Does the video converting on the PC. The console shows its progress and can pause it."
 featured: true
 resume: true
 color: "#171a23"

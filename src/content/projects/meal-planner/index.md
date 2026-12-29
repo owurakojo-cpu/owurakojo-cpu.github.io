@@ -7,7 +7,17 @@ context: Team project
 role: Front end and recipe API endpoints, on a team of five
 team: [Amir Suboh, Jessica Dandridge, Caleb Early, Felicity Copenhaver]
 resume: true
-stack: [REST API, Git, Jira, Scrum]
+tools:
+  javascript: "Runs the recipe search, the calendar, favorites and profiles."
+  html: "The structure of each page."
+  css: "The look of the app. I styled the favorites page and the search results."
+  vue: "The whole app is built with it. I built the favorites page, where recipes go into folders."
+  pinia: "Keeps the calendar, favorites and profiles in step from page to page."
+  vite: "Ran the app while we built it, and packed it up for release."
+  spoonacular: "Where the recipe search gets its results."
+  git: "How five of us worked on the same code. Changes went through pull requests and reviews."
+  jira: "Where we kept our user stories and tracked who was doing what."
+  scrum: "We worked in sprints, with planning, daily standups and a look back at the end of each one."
 color: "#47732f"
 ink: "#ffffff"
 links:

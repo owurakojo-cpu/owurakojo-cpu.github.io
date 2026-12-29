@@ -4,7 +4,14 @@ summary: Look up any NBA player, team or game, save favorites, then predict a pl
 status: done
 date: 2025-04-22
 context: Course project
-stack: [Vue, Pinia, Vue Router, Vite, REST API]
+tools:
+  javascript: "Handles the search, the statistics and the scoring of predictions."
+  html: "The structure of the player, team and game pages."
+  css: "The design and layout, from the court drawing to the stat tables."
+  vue: "Every page is built from shared pieces, such as the game card, the player photo and the search box."
+  pinia: "Remembers who is signed in as you move between pages."
+  vite: "Runs the app while I work on it, and packs it up for release."
+  espn: "Where the live players, teams, games and scores come from. All of it passes through one file, so it is easy to replace."
 featured: true
 home: true
 resume: true

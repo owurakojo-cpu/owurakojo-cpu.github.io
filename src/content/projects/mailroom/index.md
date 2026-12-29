@@ -4,7 +4,15 @@ summary: Package pickup for a residential building. Residents swipe a card to se
 status: done
 date: 2026-06-09
 context: Personal project
-stack: [Vue, Pinia, Vue Router, Vite, Firebase Firestore, Magnetic card reader]
+tools:
+  javascript: "Handles the rules of the mailroom: who can see what, what is waiting, and what was picked up."
+  html: "The layout of each screen, from the front scanner to the admin pages."
+  css: "The dark front desk look, with large text that is easy to read while standing."
+  vue: "Each screen is a Vue page: the scanner, the resident's list, the staff desk and the admin panel."
+  pinia: "Remembers who just swiped in, and forgets them when they leave."
+  vite: "Ran the app while I built it, and packs it up for release."
+  firebase: "Stores the people, cards and packages. When one is collected, it leaves the staff list right away."
+  card-reader: "Types a card's number like a very fast keyboard. The app spots that burst and looks up the person."
 featured: true
 resume: true
 color: "#64b4ff"

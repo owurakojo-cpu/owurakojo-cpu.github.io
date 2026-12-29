@@ -32,6 +32,18 @@ For videos longer than a minute or two, upload to YouTube and add the link under
 
 Converting video needs ffmpeg (`brew install ffmpeg`). Converting iPhone HEIC photos needs a Mac.
 
+## Show the tools and languages
+
+Each project page has a "What it's made with" section with a logo for each tool. Under `tools:` in `index.md`, write one line per tool saying what it did in that project:
+
+```yaml
+tools:
+  javascript: "Runs the search."
+  raspberry-pi: "Stays on all day to host the app."
+```
+
+The names come from `src/tools.json`. To add a new one, put its logo in `public/logos/` and add a line there. Most logos come from [Devicon](https://devicon.dev) (MIT) and [Simple Icons](https://simpleicons.org) (CC0); they belong to their owners. Wake-on-LAN, Scrum, the card reader and the data feeds use plain drawn symbols.
+
 ## Change things about you
 
 Anything marked `draft: true` is an example that only you see. Replace the words, then delete that line.

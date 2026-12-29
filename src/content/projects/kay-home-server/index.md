@@ -4,7 +4,17 @@ summary: A private movie service for the home. Family films stream from a PC in 
 status: now
 date: 2026-12-28
 context: Personal project
-stack: [Node.js, Express, JavaScript, Raspberry Pi, FFmpeg, Tailscale]
+tools:
+  javascript: "Both halves of the service are written in it: the programs on the two computers, and KAY's Movies itself."
+  html: "The pages of KAY's Movies, including the one that appears when there is no connection."
+  css: "The dark, cinema-style look, sized to work on a phone, a laptop or a TV."
+  powershell: "One script sets up the Windows PC: it installs what is needed, shares the movie folder and opens the firewall only to the home's own devices."
+  bash: "One script sets up the Raspberry Pi and makes the apps start again by themselves after a power cut."
+  node: "Runs the file and streaming program on the PC, and the two web apps on the Raspberry Pi."
+  express: "Answers each request: list the movies, stream this one, remember where I stopped."
+  ffmpeg: "Converts older video formats in the background so they play in any browser. The original file is kept."
+  raspberry-pi: "Stays on all day, using very little power, so the apps are there whenever someone wants a movie."
+  tailscale: "Makes the movies reachable away from home without opening the house to the internet."
 featured: true
 home: true
 resume: true

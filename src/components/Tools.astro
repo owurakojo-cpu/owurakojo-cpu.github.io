@@ -1,0 +1,80 @@
+---
+import tools from '../tools.json';
+import { allProjects } from '../lib';
+
+interface Props { project: any }
+const { project } = Astro.props;
+const list = await allProjects();
+const used = Object.entries(project.data.tools as Record<string, string>).map(([id, how], n) => {
+  const tool = tools[id as keyof typeof tools];
+  if (!tool) throw new Error(`${project.id}: "${id}" is not in src/tools.json`);
+  return { id, how, n, ...tool, also: list.filter((p) => p.id !== project.id && id in p.data.tools) };
+});
+const groups = [
+  { title: 'Languages', items: used.filter((t) => t.kind === 'language') },
+  { title: 'Tools', items: used.filter((t) => t.kind === 'tool') },
+].filter((g) => g.items.length);
+const first = groups[0].items[0].id;
+---
+<section class="tools" style={`--c:${project.data.color};--i:${project.data.ink}`} aria-labelledby="tools-title">
+  <div class="wrap">
+    <h2 id="tools-title">What it's made with</h2>
+    <p class="tools-hint">Pick a logo to see what it did in this project.</p>
+    <div class="tools-body">
+      <div class="tools-pick">
+        {groups.map((g) => (
+          <div role="group" aria-label={g.title}>
+            <h3>{g.title}</h3>
+            <div class="tools-grid">
+              {g.items.map((t) => (
+                <button type="button" data-tool={t.id} aria-pressed={String(t.id === first)} aria-controls={`tool-${t.id}`}>
+                  <img src={`/logos/${t.logo}`} alt="" width="40" height="40" />
+                  <span>{t.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="tools-panel" aria-live="polite">
+        {used.map((t) => (
+          <div id={`tool-${t.id}`} class="tool" hidden={t.id !== first}>
+            <span class="tool-logo"><img src={`/logos/${t.logo}`} alt="" width="72" height="72" /></span>
+            <h3>{t.name}</h3>
+            <p class="tool-what">{t.what}</p>
+            <p class="tool-how">{t.how}</p>
+            {t.also.length > 0 && (
+              <p class="tool-also">I also used it in {t.also.map((p, i) => <>{i > 0 && (i === t.also.length - 1 ? ' and ' : ', ')}<a href={`/work/${p.id}/#tool-${t.id}`}>{p.data.title}</a></>)}.</p>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <noscript><style is:inline>.tool[hidden] { display: block !important; } .tool + .tool { margin-top: 40px; } .tools-pick, .tools-hint { display: none; }</style></noscript>
+</section>
+<script>
+  const section = document.querySelector<HTMLElement>('.tools')!;
+  const buttons = [...section.querySelectorAll<HTMLButtonElement>('[data-tool]')];
+  const panel = section.querySelector<HTMLElement>('.tools-panel')!;
+  function show(id: string) {
+    if (!buttons.some((b) => b.dataset.tool === id)) return false;
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.tool === id));
+    for (const t of panel.querySelectorAll<HTMLElement>('.tool')) t.hidden = t.id !== `tool-${id}`;
+    return true;
+  }
+  section.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-tool]');
+    if (!b) return;
+    show(b.dataset.tool!);
+    // On a phone the answer can sit below the screen
+    const box = panel.getBoundingClientRect();
+    if (box.top > innerHeight - 180) panel.scrollIntoView({ block: 'nearest' });
+  });
+  // Arriving from another project's "I also used it in" link
+  function fromAddress() {
+    if (location.hash.startsWith('#tool-') && show(location.hash.slice(6))) section.scrollIntoView();
+  }
+  addEventListener('hashchange', fromAddress);
+  fromAddress();
+</script>

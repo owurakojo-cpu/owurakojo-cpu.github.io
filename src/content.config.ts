@@ -19,6 +19,8 @@ const projects = defineCollection({
     // Everyone else who worked on it
     team: z.array(z.string()).default([]),
     stack: z.array(z.string()).default([]),
+    // Names from src/tools.json, each with a sentence on what it did in this project
+    tools: z.record(z.string(), z.string()).default({}),
     featured: z.boolean().default(false),
     // true puts it on the home page, which has room for three
     home: z.boolean().default(false),

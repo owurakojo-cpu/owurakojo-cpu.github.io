@@ -29,7 +29,7 @@ date: ${today}
 # context: Personal project
 # role: What you did, if it was a team
 team: []            # names of people you built it with
-stack: []
+tools: {}           # javascript: What it did in this project (names from src/tools.json)
 featured: false     # true puts it first on the home page
 resume: false       # true lists it on the resume page
 draft: true         # delete this line when it's ready to go public
