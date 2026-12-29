@@ -304,7 +304,7 @@
   const say = (msg) => { const t = document.querySelector('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 5000); };
   const openTab = window.open.bind(window);
   window.addEventListener('click', (e) => {
-    const el = e.target.closest('a[href^="/api/"], [data-act="download"]');
+    const el = e.target.closest('a[href*="api/"], [data-act="download"]');
     if (!el) return;
     e.preventDefault(); e.stopPropagation();
     const url = new URL(el.getAttribute('href') || '/', 'http://demo');
