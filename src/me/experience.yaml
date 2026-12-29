@@ -1,12 +1,16 @@
 # Jobs, research, education, leadership and awards. The site sorts them newest first.
 # Write dates like "May 2023", and "Present" for anything still going.
-# The home page shows the first two points of each. The resume page shows them all.
+# The home page shows these as cards that open. The resume page lists them all.
+# logo is a file in public/logos/places. color fills the card's heading when it is open.
+# Photos go in src/media/experience, named after the id: akomapa-1.jpg, akomapa-2.jpg
 # type is one of: work, research, education, leadership, award
 # Add "draft: true" to an entry to keep it visible only on your computer.
 
 # Add a start line, such as "start: May 2026", when you have the month.
 - id: akomapa
   type: work
+  logo: akomapa.png
+  color: "#00617a"
   title: Software Developer
   place: Akomapa
   end: Present
@@ -16,6 +20,8 @@
 
 - id: great-eastern
   type: work
+  logo: massanutten.svg
+  color: "#1f5268"
   title: IT Support Technician
   place: Great Eastern Resorts Management, McGaheysville, VA
   start: February 2026
@@ -29,6 +35,8 @@
 
 - id: student-technician
   type: work
+  logo: bridgewater.png
+  color: "#9b1f35"
   title: Student Technician
   place: Bridgewater College IT Department, Bridgewater, VA
   start: May 2023
@@ -42,6 +50,8 @@
 
 - id: resident-assistant
   type: work
+  logo: bridgewater.png
+  color: "#9b1f35"
   title: Resident Assistant
   place: Student Life at Bridgewater College, Bridgewater, VA
   start: August 2023
@@ -53,6 +63,9 @@
 
 - id: base-minus-four
   type: research
+  logo: bridgewater.png
+  color: "#9b1f35"
+  play: base-minus-four
   title: Algorithms and logic design for base −4 arithmetic
   place: Undergraduate research, Bridgewater College. Advisor Dr. Verne Leininger
   start: January 2025
@@ -64,6 +77,9 @@
 
 - id: power-series
   type: research
+  logo: bridgewater.png
+  color: "#9b1f35"
+  play: power-series
   title: Power series with equally spaced roots
   place: Undergraduate research, Bridgewater College. Advisor Dr. Verne Leininger
   start: May 2024
@@ -75,6 +91,8 @@
 
 - id: bridgewater
   type: education
+  logo: bridgewater.png
+  color: "#9b1f35"
   title: Bachelor of Science in Computer Science
   place: Bridgewater College, Bridgewater, VA
   end: December 2025
@@ -83,6 +101,8 @@
 
 - id: african-student-association
   type: leadership
+  logo: bridgewater.png
+  color: "#9b1f35"
   title: Vice President, African Student Association
   start: August 2024
   end: December 2025
@@ -92,6 +112,8 @@
 
 - id: computer-club
   type: leadership
+  logo: bridgewater.png
+  color: "#9b1f35"
   title: Executive Member, Computer Club
   start: August 2023
   end: December 2025
@@ -100,11 +122,15 @@
 
 - id: flory
   type: award
+  logo: bridgewater.png
+  color: "#9b1f35"
   title: Flory Honors Scholarship
   start: "2023"
   end: "2025"
 
 - id: deans-list
   type: award
+  logo: bridgewater.png
+  color: "#9b1f35"
   title: Dean's List
   place: "May and December of 2023, 2024 and 2025"

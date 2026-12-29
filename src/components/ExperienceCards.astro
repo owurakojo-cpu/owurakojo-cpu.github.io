@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import captions from '../media/experience/captions.json';
+import { experienceGroups, mediaIn, years } from '../lib';
+import BaseMinusFour from './play/BaseMinusFour.astro';
+import PowerSeries from './play/PowerSeries.astro';
+
+type Caption = { caption?: string; link?: string; linkText?: string; credit?: string; creditUrl?: string };
+const notes = captions as Record<string, Caption>;
+const groups = await experienceGroups();
+const media = mediaIn('media/experience');
+// akomapa-1.jpg belongs to the entry with the id akomapa
+const photosOf = (id: string) => media.filter((m) => m.name.replace(/-\d+\.\w+$/, '') === id);
+let n = 0;
+---
+<div class="xp">
+  <div class="xp-filter" role="group" aria-label="Show" hidden>
+    <button type="button" data-show="all" aria-pressed="true">Everything</button>
+    {groups.map((g) => <button type="button" data-show={g.type} aria-pressed="false">{g.label}</button>)}
+  </div>
+  {groups.map((g) => (
+    <section data-group={g.type}>
+      <h3>{g.label}</h3>
+      {g.items.map(({ id, data: d }) => {
+        const photos = photosOf(id);
+        const more = d.points.length > 0 || photos.length > 0 || d.play;
+        const head = (
+          <>
+            <span class="xp-logo">{d.logo && <img src={`/logos/places/${d.logo}`} alt="" width="56" height="56" />}</span>
+            <span class="xp-name"><strong>{d.title}</strong>{d.place && <span>{d.place}</span>}{d.draft && <span class="tag">Example, only you see it</span>}</span>
+            {years(d) && <time>{years(d)}</time>}
+          </>
+        );
+        return more ? (
+          <details name="experience" id={`xp-${id}`} style={`--c:${d.color}`} open={n++ === 0}>
+            <summary>{head}</summary>
+            <div class:list={['xp-body', { wide: !photos.length && !d.play }]}>
+              {d.points.length > 0 && <ul>{d.points.map((p) => <li>{p}</li>)}</ul>}
+              {d.play === 'base-minus-four' && <BaseMinusFour />}
+              {d.play === 'power-series' && <PowerSeries />}
+              {photos.length > 0 && (
+                <div class="xp-photos">
+                  {photos.map((m) => {
+                    const c = notes[m.name] ?? {};
+                    return (
+                      <figure>
+                        {m.video
+                          ? <video controls playsinline preload="none" src={m.video} poster={m.image?.src} aria-label={c.caption ?? d.title}></video>
+                          : <Image src={m.image!} alt={c.caption ?? d.title} widths={[480, 900, 1400]} sizes="(max-width: 820px) 88vw, 40vw" />}
+                        <figcaption>
+                          {c.caption} {c.link && <a href={c.link}>{c.linkText}</a>}
+                          {c.credit && <a class="credit" href={c.creditUrl}>{c.credit}</a>}
+                        </figcaption>
+                      </figure>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </details>
+        ) : <div class="xp-row">{head}</div>;
+      })}
+    </section>
+  ))}
+</div>
+<script>
+  const xp = document.querySelector<HTMLElement>('.xp')!;
+  const bar = xp.querySelector<HTMLElement>('.xp-filter')!;
+  bar.hidden = false;
+  bar.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    for (const other of bar.querySelectorAll('button')) other.setAttribute('aria-pressed', String(other === b));
+    const show = b.dataset.show!;
+    for (const s of xp.querySelectorAll<HTMLElement>('[data-group]')) s.hidden = show !== 'all' && s.dataset.group !== show;
+    const first = xp.querySelector<HTMLDetailsElement>('[data-group]:not([hidden]) details');
+    if (first) first.open = true;
+  });
+  // Opening one card closes the last, which can pull the new one off the top of the screen
+  for (const d of xp.querySelectorAll('details'))
+    d.addEventListener('toggle', () => { if (d.open && d.getBoundingClientRect().top < 0) d.scrollIntoView(); });
+</script>

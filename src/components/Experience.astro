@@ -1,7 +1,6 @@
 ---
 import { experienceGroups, years } from '../lib';
-// The home page passes brief to show only the first two points of each entry.
-const { brief = false } = Astro.props as { brief?: boolean };
+// The plain list on the resume page. The home page uses ExperienceCards.
 const groups = await experienceGroups();
 ---
 <div class="cv">
@@ -14,7 +13,7 @@ const groups = await experienceGroups();
             <h4>{d.title} {d.draft && <span class="tag">Example, only you see it</span>}</h4>
             {years(d) && <time>{years(d)}</time>}
             {d.place && <div class="place">{d.place}</div>}
-            {d.points.length > 0 && <ul>{(brief ? d.points.slice(0, 2) : d.points).map((p) => <li>{p}</li>)}</ul>}
+            {d.points.length > 0 && <ul>{d.points.map((p) => <li>{p}</li>)}</ul>}
           </li>
         ))}
       </ol>

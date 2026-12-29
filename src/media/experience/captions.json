@@ -1,0 +1,27 @@
+{
+  "akomapa-9.jpg": {
+    "caption": "Nkwapa Health, the project that led me here.",
+    "link": "/work/nkwapa-health/",
+    "linkText": "See the project"
+  },
+  "great-eastern-9.jpg": {
+    "caption": "Massanutten Resort, Great Eastern's resort in McGaheysville.",
+    "credit": "Photo: P199, CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Massanutten_resort.JPG"
+  },
+  "student-technician-9.jpg": {
+    "caption": "Bridgewater College in winter.",
+    "credit": "Photo: Idawriter, CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Bridgewater_College_-_panoramio_-_Idawriter.jpg"
+  },
+  "resident-assistant-9.jpg": {
+    "caption": "The Bridgewater College campus under snow.",
+    "credit": "Photo: Idawriter, CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Bridgewater_College_-_panoramio.jpg"
+  },
+  "bridgewater-9.jpg": {
+    "caption": "The college gate with its cherry trees in bloom.",
+    "credit": "Photo: Alma mater, CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Bridgewater_College_gate.JPG"
+  }
+}

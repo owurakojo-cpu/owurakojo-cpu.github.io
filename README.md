@@ -53,6 +53,7 @@ Anything marked `draft: true` is an example that only you see. Replace the words
 - **Your story:** `src/me/story.md`
 - **Your aspirations:** `src/me/aspirations.md`
 - **Jobs, research, education, leadership, honors:** `src/me/experience.yaml`. The resume page builds itself from this and can be saved as a PDF.
+- **Photos and logos for a job or activity:** put photos in `src/media/experience/`, named after its id in `experience.yaml`: `akomapa-1.jpg`, `african-student-association-1.jpg`. Captions go in `captions.json` there. Logos go in `public/logos/places/`. The campus and resort photos come from Wikimedia Commons, and their credit lines must stay.
 - **Your own resume file:** save it as `public/resume.pdf` and the resume page offers it as a download
 - **Opening line, email, links, skills:** `src/profile.json`. A link looks like `{ "label": "LinkedIn", "url": "https://..." }`
 - **Web address:** `siteUrl`. Change it if you get your own address.

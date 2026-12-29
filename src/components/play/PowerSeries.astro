@@ -1,0 +1,47 @@
+<div class="play" data-series>
+  <h4>Try it: build a wave out of powers</h4>
+  <svg viewBox="0 0 600 260" role="img" aria-labelledby="series-note">
+    <line x1="0" y1="130" x2="600" y2="130" class="axis"></line>
+    <path class="goal"></path>
+    <path class="curve"></path>
+    <g class="roots"></g>
+  </svg>
+  <label for="series-in">Terms added: <output for="series-in" data-count>5</output></label>
+  <input id="series-in" type="range" min="1" max="20" value="5" />
+  <p class="play-note" id="series-note" aria-live="polite"></p>
+  <p class="play-note">The sine wave has equally spaced roots, but it repeats forever. My research looked for a series with the same even spacing that never repeats.</p>
+</div>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-series]')!;
+  const slider = box.querySelector('input')!;
+  const RANGE = 4.5 * Math.PI;
+  const px = (x: number) => 300 + (x / RANGE) * 300;
+  const py = (y: number) => 130 - Math.max(-9, Math.min(9, y)) * 70;
+  // x − x³/3! + x⁵/5! − ... up to the chosen number of terms
+  function partial(x: number, terms: number) {
+    let term = x, sum = x;
+    for (let k = 1; k < terms; k++) sum += term *= (-x * x) / ((2 * k) * (2 * k + 1));
+    return sum;
+  }
+  const path = (f: (x: number) => number) =>
+    'M' + Array.from({ length: 601 }, (_, i) => { const x = (i / 300 - 1) * RANGE; return `${px(x).toFixed(1)} ${py(f(x)).toFixed(1)}`; }).join('L');
+  box.querySelector('.goal')!.setAttribute('d', path(Math.sin));
+  function draw() {
+    const terms = slider.valueAsNumber;
+    box.querySelector('[data-count]')!.textContent = String(terms);
+    box.querySelector('.curve')!.setAttribute('d', path((x) => partial(x, terms)));
+    // A root counts once the curve crosses zero within a hair of where sine does
+    let hit = 0;
+    const dots = [];
+    for (let k = -4; k <= 4; k++) {
+      const at = k * Math.PI;
+      const on = k === 0 || partial(at - 0.08, terms) * partial(at + 0.08, terms) < 0;
+      if (on) hit++;
+      dots.push(`<circle cx="${px(at)}" cy="130" r="6" class="${on ? 'on' : ''}"/>`);
+    }
+    box.querySelector('.roots')!.innerHTML = dots.join('');
+    box.querySelector('#series-note')!.textContent = `The curve now crosses the line at ${hit} of the 9 evenly spaced dots.`;
+  }
+  slider.addEventListener('input', draw);
+  draw();
+</script>

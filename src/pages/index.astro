@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Experience from '../components/Experience.astro';
+import ExperienceCards from '../components/ExperienceCards.astro';
 import Figure from '../components/Figure.astro';
 import profile from '../profile.json';
 import captions from '../media/photos/captions.json';
@@ -58,7 +58,7 @@ const ideas = [['You doing something you love', '3 / 4'], ['Family, friends or h
 
   <section class="section wrap" id="experience">
     <div class="head"><h2>Experience</h2><a href="/resume/">Full resume</a></div>
-    <Experience brief />
+    <ExperienceCards />
   </section>
 
   {(photos.length > 0 || dev) && (

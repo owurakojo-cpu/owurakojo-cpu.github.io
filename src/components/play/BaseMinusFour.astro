@@ -1,0 +1,57 @@
+---
+---
+<div class="play" data-base>
+  <h4>Try it: write a number in base −4</h4>
+  <label for="base-in">Any whole number</label>
+  <div class="play-row">
+    <button type="button" data-step="-1" aria-label="One less">−</button>
+    <input id="base-in" type="number" step="1" min="-999999" max="999999" value="-25" />
+    <button type="button" data-step="1" aria-label="One more">+</button>
+  </div>
+  <p class="base-out" aria-live="polite"><span>In base −4</span><strong data-out>1333</strong></p>
+  <ol class="base-digits" data-digits aria-hidden="true"></ol>
+  <p class="play-note" data-note></p>
+</div>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-base]')!;
+  const input = box.querySelector('input')!;
+  const minus = (n: number) => n.toLocaleString('en-US').replace('-', '−');
+  function digits(n: number) {
+    if (n === 0) return [0];
+    const list: number[] = [];
+    while (n !== 0) {
+      const r = ((n % 4) + 4) % 4;
+      list.unshift(r);
+      n = (n - r) / -4;
+    }
+    return list;
+  }
+  function draw() {
+    const n = input.valueAsNumber;
+    const note = box.querySelector<HTMLElement>('[data-note]')!;
+    if (!Number.isInteger(n) || Math.abs(n) > 999999) {
+      note.textContent = 'Type a whole number between −999,999 and 999,999.';
+      return;
+    }
+    const list = digits(n);
+    box.querySelector('[data-out]')!.textContent = list.join('');
+    box.querySelector('[data-digits]')!.replaceChildren(...list.map((d, i) => {
+      const li = document.createElement('li');
+      const worth = (-4) ** (list.length - 1 - i);
+      li.innerHTML = `<b>${d}</b><span>× ${minus(worth)}</span>`;
+      return li;
+    }));
+    note.textContent = n < 0
+      ? `Add those up and you get ${minus(n)}. There is no minus sign in the answer: the negative places take care of it.`
+      : `Add those up and you get ${minus(n)}. Every other place is worth a negative amount.`;
+  }
+  box.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-step]');
+    if (!b) return;
+    const next = (input.valueAsNumber || 0) + Number(b.dataset.step);
+    input.value = String(Math.max(-999999, Math.min(999999, next)));
+    draw();
+  });
+  input.addEventListener('input', draw);
+  draw();
+</script>

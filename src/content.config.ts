@@ -52,6 +52,10 @@ const experience = defineCollection({
     start: z.coerce.string().optional(),
     end: z.coerce.string().optional(),
     points: z.array(z.string()).default([]),
+    logo: z.string().optional(),
+    color: z.string().default('#451a78'),
+    // Something to try, from src/components/play
+    play: z.enum(['base-minus-four', 'power-series']).optional(),
     draft: z.boolean().default(false),
   }),
 });

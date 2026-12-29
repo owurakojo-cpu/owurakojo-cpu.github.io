@@ -8,7 +8,7 @@ import { dirname, join, parse } from 'node:path';
 import sharp from 'sharp';
 
 const projects = 'src/content/projects';
-const folders = ['src/media/portrait', 'src/media/photos', ...readdirSync(projects).map((p) => join(projects, p, 'media'))].filter(existsSync);
+const folders = ['src/media/portrait', 'src/media/photos', 'src/media/experience', ...readdirSync(projects).map((p) => join(projects, p, 'media'))].filter(existsSync);
 const run = (cmd, args) => execFileSync(cmd, args, { stdio: ['ignore', 'ignore', 'pipe'] });
 let changed = 0, failed = 0;
 
